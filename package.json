@@ -1,0 +1,50 @@
+{
+  "name": "kraken-mobile-automation",
+  "version": "1.0.0",
+  "description": "Appium automation framework for testing Kraken mobile app on iOS and Android",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:android && npm run test:ios",
+    "test:android": "mocha tests/android/*.js --timeout 300000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=android-test-report",
+    "test:ios": "mocha tests/ios/*.js --timeout 300000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=ios-test-report",
+    "test:shared": "mocha tests/shared/*.js --timeout 300000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=shared-test-report",
+    "test:api": "mocha tests/api/*.js --timeout 30000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=api-test-report",
+    "perf:load": "k6 run performance/load-test.js",
+    "perf:stress": "k6 run performance/stress-test.js",
+    "perf:spike": "k6 run performance/spike-test.js",
+    "perf:volume": "k6 run performance/volume-test.js",
+    "perf:all": "npm run perf:load && npm run perf:stress && npm run perf:spike",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "appium": "^2.0.0",
+    "@appium/driver": "^2.0.0",
+    "webdriverio": "^8.0.0",
+    "mocha": "^10.0.0",
+    "chai": "^4.3.0",
+    "mochawesome": "^7.1.0",
+    "axios": "^1.6.0",
+    "crypto-js": "^4.1.1",
+    "qs": "^6.11.0"
+  },
+  "devDependencies": {
+    "@appium/xcuitest-driver": "^5.0.0",
+    "@appium/uiautomator2-driver": "^3.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "dotenv": "^16.0.0",
+    "k6": "^0.47.0"
+  },
+  "keywords": [
+    "appium",
+    "mobile",
+    "automation",
+    "testing",
+    "kraken",
+    "ios",
+    "android"
+  ],
+  "author": "",
+  "license": "MIT"
+}
